@@ -2,7 +2,7 @@
 name: grafana-dashboards-as-code
 description: Generate Grafana dashboards from code, test every query against Grafana before pushing, and upload by uid into the app's own namespace on a Grafana shared by several apps, with a guard that refuses to overwrite edits made elsewhere or dashboards that belong to other apps. Use when adding or changing a metric, panel or dashboard on a Prometheus-compatible stack, when writing PromQL for panels, or when judging whether a change worked using annotations and fixed time windows.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   updated: "2026-12-24"
   tags: "grafana, prometheus, promql, dashboards, dashboards-as-code, annotations, observability"
 ---
@@ -318,12 +318,16 @@ def resolve(expr, defaults):
     return VAR_RE.sub(sub, expr), unknown
 
 
-def check_query(expr, defaults):
-    """Runs one instant query. Returns ("error", why), ("empty", None) or ("ok", None)."""
+def check_query(expr, defaults, interval=None):
+    """Runs one instant query. Returns ("error", why), ("empty", None) or ("ok", None).
+    `interval` is the target's own: without it, $__rate_interval falls back to the datasource
+    setting and the check uses a different window than the panel does."""
     resolved, unknown = resolve(expr, defaults)
     if unknown:
         return "error", f"unknown variables: {', '.join(unknown)}"
     q = {"refId": "A", "datasource": DS, "expr": resolved, "instant": True, "range": False}
+    if interval:
+        q = {**q, "interval": interval}
     status, body = api("POST", "/api/ds/query", {"queries": [q], "from": "now-1h", "to": "now"})
     result = body.get("results", {}).get("A", {}) if isinstance(body, dict) else {}
     if result.get("error") or status != 200:
@@ -341,7 +345,7 @@ def check_all(dashboards):
         defaults = var_defaults(dash)
         for panel in dash["panels"]:
             for t in panel.get("targets", []):
-                kind, why = check_query(t["expr"], defaults)
+                kind, why = check_query(t["expr"], defaults, t.get("interval"))
                 bucket = errors if kind == "error" else empty if kind == "empty" else None
                 if bucket is not None:
                     bucket.append((uid, panel["title"], t["expr"], why))
@@ -507,6 +511,9 @@ if __name__ == "__main__":
   wrapped around it may reorder. For tables, set the sort in the panel instead.
 - Backends differ in details. For example, VictoriaMetrics hides the newest ~30 s from instant
   queries at "now" (`-search.latencyOffset`), so a just-pushed sample looks missing.
+- VictoriaMetrics stores Influx line protocol (`/write`) as one series per field, named
+  `<measurement>_<field>` with the tags as labels: `jobs_run,result=ok done=3i` becomes
+  `jobs_run_done{result="ok"}`. Writing to `/write?db=<name>` adds a `db` label too.
 
 ## Panels
 
