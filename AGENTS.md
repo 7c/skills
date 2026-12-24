@@ -1,0 +1,5 @@
+- you shall be checking PII or any credentials or any hints to possible services link to my services to avoid leaks of privacy, all the skills listed here must be described generically and they should contain single file and in this file all must be displayed, even code samples
+- you shall define folders yourself and keep an index inside [README.md](README.md) with categories
+- do not trust to skills i posted you, validate them, enrich them (where needed)
+- if skills mentions a specific code in a coding language, tell agents they shall be picking their own language and coding examples are just examples
+- every skill must end with a section asking agents to report feedback: possible issues, wrong or outdated steps and missing points they hit while using it, so the skill can be optimized later
