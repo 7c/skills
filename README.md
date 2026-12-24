@@ -16,4 +16,4 @@ Conventions every skill follows:
 
 | Skill | What it does |
 |---|---|
-| [grafana-dashboards-as-code](observability/grafana-dashboards-as-code/SKILL.md) | Generate Grafana dashboards from code, test every query, push by uid with a guard against edits made elsewhere; PromQL patterns and how to judge a change |
+| [grafana-dashboards-as-code](observability/grafana-dashboards-as-code/SKILL.md) | Generate Grafana dashboards from code on a Grafana shared by several apps: test every query, push into the app's own namespace with a guard against edits made elsewhere; PromQL patterns and how to judge a change |
