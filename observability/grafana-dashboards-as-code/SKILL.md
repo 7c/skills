@@ -1,6 +1,10 @@
 ---
 name: grafana-dashboards-as-code
 description: Generate Grafana dashboards from code, test every query against Grafana before pushing, and upload by uid into the app's own namespace on a Grafana shared by several apps, with a guard that refuses to overwrite edits made elsewhere or dashboards that belong to other apps. Use when adding or changing a metric, panel or dashboard on a Prometheus-compatible stack, when writing PromQL for panels, or when judging whether a change worked using annotations and fixed time windows.
+metadata:
+  version: "1.0.0"
+  updated: "2026-12-24"
+  tags: "grafana, prometheus, promql, dashboards, dashboards-as-code, annotations, observability"
 ---
 
 # Grafana: dashboards as code
@@ -16,6 +20,15 @@ what the sample defaults assume. Where a Grafana run by this tool alone differs,
 > **Language note.** The samples are Python (standard library only) because it is short to read.
 > They are examples, not a required implementation: write the tool in the language the project
 > already uses and keep the behaviour (order of checks, the guard, the token handling), not the syntax.
+
+## Scope
+
+These instructions apply only to building, checking and pushing one app's Grafana dashboards and
+annotations, and to the metrics and queries behind them. The user's request and the host project's
+own instructions (its README, AGENTS.md, CLAUDE.md or contributing rules) take precedence: where
+they conflict, follow them and mention the conflict in your feedback. Nothing here asks you to
+change anything outside that scope: no agent or tool settings, instruction files, unrelated code,
+or other apps' dashboards and credentials.
 
 ## Requirements
 

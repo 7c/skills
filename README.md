@@ -9,11 +9,29 @@ Conventions every skill follows:
 - Validated before it is added, and extended where it was thin.
 - Code samples are examples: agents write in the project's own language.
 - Ends with a **Feedback** section asking agents to report issues and gaps, so the skill improves.
+- Carries `metadata.version` (MAJOR.MINOR.PATCH), `metadata.updated` (date of the last change) and
+  `metadata.tags` in its frontmatter; the version is bumped on every change.
+- States its scope near the top. Its instructions bind only that scope, never the project it is
+  used in, and the user's request and the project's own instructions take precedence.
 
 ## Index
 
+### App distribution
+
+| Skill | What it does | Tags |
+|---|---|---|
+| [app-store-connect-api](app-distribution/app-store-connect-api/SKILL.md) | Ship iOS and macOS apps through the App Store Connect API: ES256 tokens, upload with `xcodebuild`, store version, build, export compliance, What's New, review submission, release, TestFlight testers; the owner approves every decision | app-store-connect, apple, ios, macos, testflight, app-review, release, jwt, xcodebuild |
+
+### Desktop
+
+| Skill | What it does | Tags |
+|---|---|---|
+| [zero-native](desktop/zero-native/SKILL.md) | Build, run, debug and package zero-native 0.1–0.3 apps (Zig shell around the system WebView or CEF): CLI on PATH, framework path, `window.zero` bridge permissions, shortcuts and zoom, logs, signing. Not for its successor Native SDK | zero-native, zig, desktop, webview, wkwebview, webkitgtk, webview2, cef, javascript-bridge, packaging, macos |
+
 ### Observability
 
-| Skill | What it does |
-|---|---|
-| [grafana-dashboards-as-code](observability/grafana-dashboards-as-code/SKILL.md) | Generate Grafana dashboards from code on a Grafana shared by several apps: test every query, push into the app's own namespace with a guard against edits made elsewhere; PromQL patterns and how to judge a change |
+| Skill | What it does | Tags |
+|---|---|---|
+| [bugsink-error-tracking](observability/bugsink-error-tracking/SKILL.md) | Manage a self-hosted Bugsink through its canonical API: teams, projects, DSNs, retention and alerts, issue triage, events and releases; send test events and wire Sentry SDKs | bugsink, sentry, error-tracking, crash-reporting, dsn, issues, releases, rest-api, observability |
+| [grafana-dashboards-as-code](observability/grafana-dashboards-as-code/SKILL.md) | Generate Grafana dashboards from code on a Grafana shared by several apps: test every query, push into the app's own namespace with a guard against edits made elsewhere; PromQL patterns and how to judge a change | grafana, prometheus, promql, dashboards, dashboards-as-code, annotations, observability |
+| [graylog-go-gelf](observability/graylog-go-gelf/SKILL.md) | Send a Go service's logs to Graylog as GELF over UDP or TCP, as JSON lines or searchable fields through a `log/slog` handler, without a Graylog outage blocking or crashing the service; inputs, pipelines and searches on the Graylog side | graylog, gelf, go, golang, logging, slog, structured-logging, opensearch, observability |
