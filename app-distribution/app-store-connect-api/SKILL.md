@@ -2,7 +2,7 @@
 name: app-store-connect-api
 description: Ship iOS and macOS apps through the App Store Connect API after the binary is built - sign API tokens (ES256 JWT), upload with xcodebuild and an API key, wait for processing, create the store version, attach the build, answer export compliance, set What's New, submit for review, release, and manage TestFlight testers - with the owner approving every decision. Use when preparing, submitting or releasing an App Store version, checking review or build status, or managing TestFlight testers and devices.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   updated: "2026-12-24"
   tags: "app-store-connect, apple, ios, macos, testflight, app-review, release, jwt, xcodebuild"
 ---
@@ -137,13 +137,13 @@ the process list:
 
 ```bash
 asc() {  # usage: asc METHOD PATH [JSON body]   e.g. asc GET '/v1/apps?filter[bundleId]=com.example.app'
-  local method=$1 path=$2 body=${3:-} tmp=""
+  local method=$1 endpoint=$2 body=${3:-} tmp=""  # not "path": zsh ties $path to $PATH
   local args=(-sS -g -K - -X "$method" -H "Content-Type: application/json")
   if [ -n "$body" ]; then
     tmp=$(mktemp); printf '%s' "$body" > "$tmp"; args+=(--data-binary "@$tmp")
   fi
   printf 'header = "Authorization: Bearer %s"\n' "$(asc_jwt.sh)" |
-    curl "${args[@]}" "https://api.appstoreconnect.apple.com$path"
+    curl "${args[@]}" "https://api.appstoreconnect.apple.com$endpoint"
   local rc=$?; [ -n "$tmp" ] && rm -f "$tmp"; return $rc
 }
 ```

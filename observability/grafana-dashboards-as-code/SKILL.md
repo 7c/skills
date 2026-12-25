@@ -2,8 +2,8 @@
 name: grafana-dashboards-as-code
 description: Generate Grafana dashboards from code, test every query against Grafana before pushing, and upload by uid into the app's own namespace on a Grafana shared by several apps, with a guard that refuses to overwrite edits made elsewhere or dashboards that belong to other apps. Use when adding or changing a metric, panel or dashboard on a Prometheus-compatible stack, when writing PromQL for panels, or when judging whether a change worked using annotations and fixed time windows.
 metadata:
-  version: "1.1.0"
-  updated: "2026-12-24"
+  version: "1.2.0"
+  updated: "2026-12-25"
   tags: "grafana, prometheus, promql, dashboards, dashboards-as-code, annotations, observability"
 ---
 
@@ -561,6 +561,7 @@ if __name__ == "__main__":
 | Table rows are out of order | The sort is not the outermost call. Sort in the table panel instead |
 | Saving fails with "Cannot save provisioned dashboard" | That uid is provisioned from files on the server. Choose one owner: files or this tool |
 | `409 Dashboard already exists` on push | The version sent is not the live one: someone saved in between. Rerun the dry run |
+| A printed dashboard link returns 404, with the subpath twice (`https://grafana.example.com/grafana/grafana/d/…`) | On a Grafana served under a subpath, the `url` in the save answer and in `meta.url` already starts with that subpath. Resolve it against the base URL (Python `urljoin(base, url)`, JavaScript `new URL(url, base)`), never `base + url` |
 | `403` creating a datasource | The token's role is below Admin. On a shared Grafana, don't create it: ask the owner |
 | `403` creating the app's folder | The token has less than Editor. Ask the Grafana owner to create the folder and grant Edit on it |
 | `403` posting an annotation | Organisation-wide annotations need Editor. Add the `dashboardUID` of one of the app's dashboards |

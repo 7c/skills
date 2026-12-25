@@ -1,9 +1,9 @@
 ---
 name: zero-native
-description: Build, run, debug and package desktop apps made with zero-native 0.1–0.3, the Zig desktop shell that hosts a web frontend in the system WebView (WKWebView, WebKitGTK, WebView2) or bundled Chromium (CEF). Use when working on an app with an app.zon manifest and the `zero-native` CLI, e.g. build or package failures, the `window.zero` JavaScript bridge and its permission errors, keyboard shortcuts and zoom, logs and app data, signing. Not for its successor Native SDK (0.4 and later).
+description: Build, run, debug and package desktop apps made with zero-native 0.2.0 or 0.3.0, the Zig desktop shell that hosts a web frontend in the system WebView (WKWebView, WebKitGTK, WebView2) or bundled Chromium (CEF). Use when working on an app with an app.zon manifest and the `zero-native` CLI, e.g. build or package failures, the `window.zero` JavaScript bridge and its permission errors, keyboard shortcuts and zoom, logs and app data, signing. Not for its successor Native SDK (0.4 and later); 0.1.x was not checked.
 metadata:
-  version: "1.0.0"
-  updated: "2026-12-24"
+  version: "2.0.0"
+  updated: "2026-12-25"
   tags: "zero-native, zig, desktop, webview, wkwebview, webkitgtk, webview2, cef, javascript-bridge, packaging, macos"
 ---
 
@@ -16,7 +16,7 @@ reading the source.
 
 **Checked against v0.3.0**, the last release under the zero-native name: every claim was compared
 with the source at that tag, and the framework, the CLI and a scaffolded Vite app were built and
-packaged on macOS (Apple Silicon) with Zig 0.16.0. Where 0.2.x behaves differently, it is said.
+packaged on macOS (Apple Silicon) with Zig 0.16.0. Where 0.2.0 behaves differently, it is said (see [Versions](#versions)).
 Statements about Linux and Windows come from the source only; they were not run.
 
 > **Language note.** A zero-native app is Zig (framework, runner and `main.zig`) plus a web
@@ -33,18 +33,23 @@ conflict, follow them and mention the conflict in your feedback. Nothing here as
 anything outside that scope: no agent or tool settings, instruction files, unrelated code or
 credentials.
 
-## First: which version is this?
+## Versions
+
+Check which version you have first:
 
 ```bash
 zero-native version            # or: the "version" in the app's framework package.json
 ```
 
-| Version | What you have |
-|---|---|
-| 0.1.x – 0.3.0 | zero-native: `app.zon`, `zero-native` CLI, npm package `zero-native`. **This skill.** |
-| 0.4.0 and later | Renamed **Native SDK**: npm `@native-sdk/cli`, `native` command, `app.json`, `packages/core` and `packages/native-sdk`. This skill does not apply. |
+| Version | Status | Checked | What differs |
+|---|---|---|---|
+| 0.4.0 and later | not covered | | Renamed **Native SDK**: npm `@native-sdk/cli`, `native` command, `app.json`, `packages/core` and `packages/native-sdk`. This skill does not apply |
+| 0.3.0 | current | Built, run and packaged on macOS; Linux and Windows read in the source | Everything below describes this version |
+| 0.2.0 | covered | Read in the source and changelog at the tag; not run | [Keyboard shortcuts](#keyboard-shortcuts-zoom-and-reload) are built into the macOS host; Windows refuses [child WebViews with the bridge](#built-in-bridge-commands-are-off-by-default) |
+| 0.1.0 – 0.1.9 | not covered | Not checked | Treat every step here as unverified and check it against the source at your tag |
 
-Within this skill, 0.2.x and 0.3.0 differ mainly in keyboard shortcuts (see below).
+zero-native, up to 0.3.0, means an `app.zon` manifest, the `zero-native` CLI and the npm package
+`zero-native`. 0.3.0 was the last release under that name.
 
 The CLI also ships the project's own agent guides for exactly its version:
 `zero-native skills list`, then `zero-native skills get core` (and `automation`). Read them as
@@ -189,7 +194,13 @@ turns into cryptic Zig errors.
 ## Built-in bridge commands are off by default
 
 `window.zero` is injected into the main WebView at document start whether or not any command is
-allowed. Child WebViews get it only when created with `bridge: true`. Its surface:
+allowed. Child WebViews get it only when created with `bridge: true`.
+
+- **0.2.0 (Windows):** the WebView2 host refuses a child WebView with `bridge: true`; the call fails
+  with "This backend does not support bridge-enabled child WebViews yet". Create it without the
+  bridge, or move to 0.3.0.
+
+Its surface:
 
 ```js
 window.zero.invoke(command, payload)   // Promise; rejects with an Error that has .code
@@ -250,14 +261,16 @@ bridge permission at all.
 
 What the shell does with shortcuts changed in 0.3.0:
 
-- **0.2.x (macOS):** the AppKit host itself catches ⌘= / ⌘+ / ⌘- / ⌘0 / ⌘R (Command alone) and emits
-  `zero-native:shortcut` with `detail.command` set to `zoom-in`, `zoom-out`, `zoom-reset` or `reload`.
 - **0.3.0:** nothing is built in. Declare shortcuts in `app.zon` (at most 64). The generated runner
   embeds them at compile time and delivers them to Zig as `Event.shortcut` and to JavaScript as a
-  `shortcut` event with
+  `zero-native:shortcut` event with
   `detail = { id, command /* same as id */, key, windowId, modifiers }`.
+- **0.2.0:** no `shortcuts` in `app.zon`. On macOS the AppKit host itself catches ⌘= / ⌘+ / ⌘- / ⌘0 /
+  ⌘R (with Command, without Control or Option) and emits `zero-native:shortcut` with only
+  `detail.command`, set to `zoom-in`, `zoom-out`, `zoom-reset` or `reload`.
 
 ```zig
+// app.zon (0.3.0)
 .shortcuts = .{
     .{ .id = "zoom-in", .key = "=", .modifiers = .{ "primary" } },   // primary = Cmd on macOS, Ctrl elsewhere
     .{ .id = "zoom-out", .key = "-", .modifiers = .{ "primary" } },
@@ -285,7 +298,7 @@ function applyZoom() {
 }
 
 window.addEventListener("zero-native:shortcut", (event) => {
-  const action = event.detail.id ?? event.detail.command;  // 0.3.0 sends id; 0.2.x sends command
+  const action = event.detail.id ?? event.detail.command;  // 0.3.0 sends id; 0.2.0 sends command
   if (action === "reload") return location.reload();
   if (action === "zoom-reset") zoom = 1;
   else if (action === "zoom-in" || action === "zoom-out") {

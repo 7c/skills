@@ -11,6 +11,9 @@ Conventions every skill follows:
 - Ends with a **Feedback** section asking agents to report issues and gaps, so the skill improves.
 - Carries `metadata.version` (MAJOR.MINOR.PATCH), `metadata.updated` (date of the last change) and
   `metadata.tags` in its frontmatter; the version is bumped on every change.
+- When it covers several versions of its subject, names them in its description and has a
+  **Versions** section: how to tell which version you have, which versions are covered and how each
+  was checked, and the differences, marked where they happen.
 - States its scope near the top. Its instructions bind only that scope, never the project it is
   used in, and the user's request and the project's own instructions take precedence.
 
@@ -22,11 +25,17 @@ Conventions every skill follows:
 |---|---|---|
 | [app-store-connect-api](app-distribution/app-store-connect-api/SKILL.md) | Ship iOS and macOS apps through the App Store Connect API: ES256 tokens, upload with `xcodebuild`, store version, build, export compliance, What's New, review submission, release, TestFlight testers; the owner approves every decision | app-store-connect, apple, ios, macos, testflight, app-review, release, jwt, xcodebuild |
 
+### Cloud infrastructure
+
+| Skill | What it does | Tags |
+|---|---|---|
+| [worldstream-cloud-api](cloud-infrastructure/worldstream-cloud-api/SKILL.md) | Work with the Worldstream Cloud API safely: least-privilege keys and IP allowlist, cost estimates before creating, the owner's OK for costly or destructive calls, async polling, one-time secrets, per-endpoint pagination; VPS, network edge, object storage, dedicated servers, DNS | worldstream, cloud, iaas, vps, dedicated-servers, bare-metal, firewalls, load-balancers, object-storage, s3, dns, pricing, rest-api, openapi |
+
 ### Desktop
 
 | Skill | What it does | Tags |
 |---|---|---|
-| [zero-native](desktop/zero-native/SKILL.md) | Build, run, debug and package zero-native 0.1–0.3 apps (Zig shell around the system WebView or CEF): CLI on PATH, framework path, `window.zero` bridge permissions, shortcuts and zoom, logs, signing. Not for its successor Native SDK | zero-native, zig, desktop, webview, wkwebview, webkitgtk, webview2, cef, javascript-bridge, packaging, macos |
+| [zero-native](desktop/zero-native/SKILL.md) | Build, run, debug and package zero-native 0.2.0 and 0.3.0 apps (Zig shell around the system WebView or CEF): CLI on PATH, framework path, `window.zero` bridge permissions, shortcuts and zoom, logs, signing. Not for its successor Native SDK | zero-native, zig, desktop, webview, wkwebview, webkitgtk, webview2, cef, javascript-bridge, packaging, macos |
 
 ### Observability
 
