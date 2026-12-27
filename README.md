@@ -31,6 +31,12 @@ Conventions every skill follows:
 |---|---|---|
 | [worldstream-cloud-api](cloud-infrastructure/worldstream-cloud-api/SKILL.md) | Work with the Worldstream Cloud API safely: least-privilege keys and IP allowlist, cost estimates before creating, the owner's OK for costly or destructive calls, async polling, one-time secrets, per-endpoint pagination; VPS, network edge, object storage, dedicated servers, DNS | worldstream, cloud, iaas, vps, dedicated-servers, bare-metal, firewalls, load-balancers, object-storage, s3, dns, pricing, rest-api, openapi |
 
+### Design
+
+| Skill | What it does | Tags |
+|---|---|---|
+| [product-icons](design/product-icons/SKILL.md) | Choose, match, audit, fix or draw SVG product icons that fit the host set: reuse first, effective stroke math, Lucide, Heroicons, Radix, Phosphor, Material Symbols and SF Symbols conventions, transparent cutouts, scoped ids, optimizer pitfalls, light, dark and forced-colors checks, accessibility; audit and contact-sheet scripts | icons, svg, iconography, lucide, heroicons, radix-icons, phosphor, material-symbols, sf-symbols, svgo, design-systems, accessibility, dark-mode, forced-colors, rtl |
+
 ### Desktop
 
 | Skill | What it does | Tags |
