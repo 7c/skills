@@ -19,6 +19,12 @@ Conventions every skill follows:
 
 ## Index
 
+### AI media
+
+| Skill | What it does | Tags |
+|---|---|---|
+| [ideogram-api](ai-media/ideogram-api/SKILL.md) | Use the Ideogram API v2 for images, edits, upscaling, video, SVG and 3D without surprise charges: endpoint layout, which endpoints are sync, async or either, polling and signed webhooks, `dry_run` quotes, safety outcomes and billing, mask colours, Precise Edit size limits, rate limits, retries without paying twice, v1 migration | ideogram, image-generation, image-editing, inpainting, upscaling, video-generation, generative-ai, rest-api, openapi, async-jobs, webhooks, ed25519 |
+
 ### App distribution
 
 | Skill | What it does | Tags |
