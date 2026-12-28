@@ -30,6 +30,7 @@ Conventions every skill follows:
 | Skill | What it does | Tags |
 |---|---|---|
 | [app-store-connect-api](app-distribution/app-store-connect-api/SKILL.md) | Ship iOS and macOS apps through the App Store Connect API: ES256 tokens, upload with `xcodebuild`, store version, build, export compliance, What's New, review submission, release, TestFlight testers; the owner approves every decision | app-store-connect, apple, ios, macos, testflight, app-review, release, jwt, xcodebuild |
+| [browser-extension-submission](app-distribution/browser-extension-submission/SKILL.md) | Submit new versions of an extension to the Chrome Web Store (API v2), Firefox Add-ons (AMO v5) and Edge Add-ons (v1.1) without sending the wrong files, sending twice or losing users to a permission prompt: one-time access, Mozilla's source package, package checks, an independent review of the contents, asking the browsers which changes prompt, upload to all then submit to all, unclear results, review and rollback; tested samples | browser-extensions, chrome-web-store, firefox-add-ons, amo, edge-add-ons, manifest-v3, release-automation, ci, permissions, source-code-review, jwt, oauth |
 
 ### Cloud infrastructure
 
