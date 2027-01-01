@@ -6,6 +6,7 @@ code samples included, inside `<category>/<skill-name>/`.
 Conventions every skill follows:
 
 - No personal data, credentials, or hints at specific services or infrastructure.
+- Neutral about where secrets are stored: that is the user's and the project's decision.
 - Validated before it is added, and extended where it was thin.
 - Code samples are examples: agents write in the project's own language.
 - Ends with a **Feedback** section asking agents to report issues and gaps, so the skill improves.

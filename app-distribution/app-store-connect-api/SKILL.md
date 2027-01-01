@@ -2,8 +2,8 @@
 name: app-store-connect-api
 description: Ship iOS and macOS apps through the App Store Connect API after the binary is built - sign API tokens (ES256 JWT), upload with xcodebuild and an API key, wait for processing, create the store version, attach the build, answer export compliance, set What's New, submit for review, release, and manage TestFlight testers - with the owner approving every decision. Use when preparing, submitting or releasing an App Store version, checking review or build status, or managing TestFlight testers and devices.
 metadata:
-  version: "1.0.1"
-  updated: "2026-12-24"
+  version: "2.0.0"
+  updated: "2026-12-29"
   tags: "app-store-connect, apple, ios, macos, testflight, app-review, release, jwt, xcodebuild"
 ---
 
@@ -61,8 +61,8 @@ certificates, profiles), so they don't suit uploads with cloud signing.
    **only once** and keeps no copy.
 3. Create the app records in the web UI. The API cannot create apps (`/v1/apps` has no POST).
 
-Store the `.p8` outside every repository, readable only by you (`chmod 600`), and revoke it in
-App Store Connect at once if it may have leaked.
+Where the `.p8` is kept is the user's and the project's decision; this skill takes no position
+on it. Revoke the key in App Store Connect at once if it may have leaked.
 
 ## Config: one small file per Apple account
 
@@ -70,7 +70,7 @@ App Store Connect at once if it may have leaked.
 {
   "issuer_id": "00000000-0000-0000-0000-000000000000",
   "key_id": "ABC123DEFG",
-  "key_file": "/path/outside/the/repo/AuthKey_ABC123DEFG.p8",
+  "key_file": "/path/to/AuthKey_ABC123DEFG.p8",
   "team_id": "AB12CD34EF",
   "apps": {
     "ios":   { "bundle_id": "com.example.app",     "platform": "IOS" },
@@ -85,8 +85,8 @@ App Store Connect at once if it may have leaked.
   - `team_id`: compared with the Xcode project's `DEVELOPMENT_TEAM` before an upload.
   - `encryption`: the export-compliance answer (`usesNonExemptEncryption`).
   - `release`: `AFTER_APPROVAL` (default here), `MANUAL` or `SCHEDULED`.
-  - `demo_login`: the App Review sign-in the version must carry. It is a credential: keep it in
-    the same protected place as the key, not in the repo.
+  - `demo_login`: the App Review sign-in the version must carry. It is a credential, like the
+    key: never print or log it.
   - `age_rating`: answers keyed by the API's attribute names (`ageRatingDeclarations`).
 - **`apps` is an allow-list.** Never touch an app that isn't listed.
 

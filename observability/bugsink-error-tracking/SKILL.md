@@ -2,8 +2,8 @@
 name: bugsink-error-tracking
 description: Manage a self-hosted Bugsink (Sentry-protocol error tracker) through its canonical REST API - teams, projects, DSNs, retention and alert settings, issue triage (resolve, mute, delete, comment), events and releases - plus sending test events and wiring Sentry SDKs to it. Use when an app needs an error-tracking project, when reading or triaging its issues and events, when a DSN or ingest call fails, or when retiring a project.
 metadata:
-  version: "1.0.0"
-  updated: "2026-12-24"
+  version: "2.0.0"
+  updated: "2026-12-29"
   tags: "bugsink, sentry, error-tracking, crash-reporting, dsn, issues, releases, rest-api, observability"
 ---
 
@@ -38,18 +38,23 @@ unrelated code, or credentials other than the Bugsink token you were given.
 
 - `BUGSINK_URL`: the server, e.g. `https://bugsink.example.com`.
 - An API token, created in the web UI (user menu → Auth Tokens, at `/bsmain/auth_tokens/`) or on
-  the server with `bugsink-manage create_auth_token`. Keep it in a file readable only by you
-  (`chmod 600`), never in the repo, a URL or a command line.
+  the server with `bugsink-manage create_auth_token`. Never put it in a URL or on a command line.
+  Where it is stored is the user's and the project's decision; this skill takes no position on it.
 - If a reverse proxy or SSO gateway sits in front of Bugsink, an API call can return a redirect to
   a login page before Bugsink sees the token. That is an infrastructure setting: ask whoever runs
   the gateway to let `/api/` through for tokens. Don't script around the login.
 
 ```bash
-BUGSINK_TOKEN_FILE=~/.config/bugsink/token
 B="$BUGSINK_URL/api/canonical/0"
 
+# bugsink_token prints the API token, from wherever the project keeps it. For example:
+#   bugsink_token() { cat "$BUGSINK_TOKEN_FILE"; }   or   bugsink_token() { printf '%s' "$BUGSINK_TOKEN"; }
+bugsink_token() { echo "define bugsink_token to print the API token" >&2; return 2; }
+
 api() {  # usage: api [curl options] URL. The token goes through stdin, not the process list.
-  printf 'header = "Authorization: Bearer %s"\n' "$(cat "$BUGSINK_TOKEN_FILE")" |
+  local token
+  token=$(bugsink_token) || return 2
+  printf 'header = "Authorization: Bearer %s"\n' "$token" |
     curl -sS -K - -H "Content-Type: application/json" "$@"
 }
 ```
@@ -166,6 +171,20 @@ Also set `release` to `<app id>@<version>+<build>` in every SDK, so each issue t
 build. Bugsink creates a release for every version it sees in events (an event without `release`
 creates one with an empty version). `POST /releases/` with `{project, version}` adds one up front.
 
+**Messages from `@sentry/node` 11 lose their text.** By default it sends `captureMessage()` as a
+*synthetic* exception with a stack trace. For such an exception Bugsink 2.7.3 uses the calling
+function's name as the issue's type (`?` at the top level of a module) and leaves the value empty.
+The message text is then not searchable with `q=`, and every message sent from the same function
+lands in one issue. Checked with `@sentry/node` 11.30.0. Two fixes:
+
+- `attachStacktrace: false` in `Sentry.init`. Messages then arrive as `Log Message` with their
+  text: one issue per text, found by `q=`. They no longer carry a stack trace; exceptions keep theirs.
+- Or report a real `Error` whose name and message say what happened, with `captureException()`.
+  It keeps the stack, and it counts as an error, not a message, wherever levels matter.
+
+Other SDKs that turn messages into synthetic exceptions behave the same. Check one message event
+per SDK after setup (section 5).
+
 **The DSN's host comes from the server's `BASE_URL` setting.** If the API hands out a DSN with an
 old or internal hostname, `BASE_URL` is out of date: ask the server's owner to fix it. Until then,
 rewrite the host on the client side, but only to a name the server accepts. Bugsink rejects
@@ -267,16 +286,17 @@ without the canonical API. Prefer a browser; script it only when you must.
 | `/accounts/login/`, `/accounts/logout/` | session |
 
 Logging in with `curl` (Django CSRF): fetch the login page to get the `csrftoken` cookie, then post
-it back with the credentials. Read the password from a file, never from the command line. curl
-sends the file byte for byte, so write it without a trailing newline (`printf %s '…' > file`).
+it back with the credentials. Never put the password on the command line: `bugsink_password`
+prints it, from wherever the project keeps it, and curl reads it from stdin (`password@-`). Print
+it without a trailing newline, because curl sends it byte for byte.
 
 ```bash
 CJ=$(mktemp)
 curl -s -c "$CJ" "$BUGSINK_URL/accounts/login/" -o /dev/null
 CSRF=$(awk '/csrftoken/ {print $7}' "$CJ")
-curl -s -b "$CJ" -c "$CJ" -H "Referer: $BUGSINK_URL/accounts/login/" -X POST "$BUGSINK_URL/accounts/login/" \
+bugsink_password | curl -s -b "$CJ" -c "$CJ" -H "Referer: $BUGSINK_URL/accounts/login/" -X POST "$BUGSINK_URL/accounts/login/" \
   --data-urlencode "csrfmiddlewaretoken=$CSRF" --data-urlencode "username=$BUGSINK_USER" \
-  --data-urlencode "password@$BUGSINK_PASSWORD_FILE" --data-urlencode "next=/" \
+  --data-urlencode "password@-" --data-urlencode "next=/" \
   -o /dev/null -w "%{http_code}\n"
 # 302 → logged in (reuse $CJ); 200 → the login page again: credentials rejected
 ```
@@ -305,6 +325,7 @@ same-origin `Referer`. Delete `$CJ` when done: it holds a live session.
 | Test events trigger alerts | New issues alert when `alert_on_new_issue` is on. Expect it, or turn it off first |
 | A release with an empty version appears | Events without `release` create it. Set `release` in every SDK |
 | Per-release counts look low | They come from stored events only, a sample once retention is full |
+| Message issues titled `?` or a function name, with no text, and many messages in one issue | The SDK sent messages as synthetic exceptions (`@sentry/node` 11 does by default). Set `attachStacktrace: false`, or report a named `Error` (section 4) |
 
 ## Feedback
 

@@ -2,8 +2,8 @@
 name: ideogram-api
 description: Generate, edit, upscale and otherwise process images, video, SVG and 3D through the Ideogram API v2 without surprise charges. Covers the endpoint layout (model in the path), Api-Key auth, which endpoints are synchronous, asynchronous or either, polling and signed webhooks, price quotes with dry_run, safety results, mask colours per endpoint, Precise Edit size limits, rate limits, retries without paying twice, and moving from v1.
 metadata:
-  version: "1.0.0"
-  updated: "2026-12-28"
+  version: "2.0.0"
+  updated: "2026-12-29"
   tags: "ideogram, image-generation, image-editing, inpainting, upscaling, video-generation, generative-ai, rest-api, openapi, async-jobs, webhooks, ed25519"
 ---
 
@@ -36,8 +36,9 @@ unrelated code, or credentials other than the Ideogram key you were given.
 
 **Every accepted request costs money.** Test with `dry_run=true` (free, nothing runs) or a mock.
 Send billed requests only when the user asked for them, and get their go-ahead before anything at
-volume. Read the key from the environment; never print, log or commit it, and never send it to
-the hosts that serve result files.
+volume. Get the key the way the project provides it: the samples read `IDEOGRAM_API_KEY`, and
+where it is stored is the project's decision. Never print or log it, and never send it to the
+hosts that serve result files.
 
 ## Where to read more
 

@@ -2,8 +2,8 @@
 name: status-cli
 description: Use the `status` monitoring CLI (a local daemon that batches health reports and ships them to a collector) to inspect the daemon, write or review scheduled health checks, submit ok/warn/fail reports, query recorded results and diagnose missing or misleading alerts. Covers the status report, info, pull, config, test, serve and systemctl commands. Checked against 0.3.1.
 metadata:
-  version: "1.0.0"
-  updated: "2026-12-26"
+  version: "1.0.1"
+  updated: "2026-12-29"
   tags: "status-cli, monitoring, health-checks, alerting, daemon, unix-socket, cron, run-parts, systemd, bash, observability"
 ---
 
@@ -322,8 +322,8 @@ status info --json | jq '{dry,service:.config.service,queue_depth,oldest_pending
 
 For authorized cross-host history, use the configured API credential. `--host` and `--all` both
 need a token, and `--since` works only with one of them. Prefer a single host when it answers the
-question. Put the token in the configuration (`[api].token`) rather than `--token`, which shows in
-the process list and shell history.
+question. Pass the token through the configuration (`[api].token`) rather than `--token`, which
+shows in the process list and shell history.
 
 ```bash
 status pull "${SERVICE:?}" --host "${TARGET_HOST:?}" --since 24h --json

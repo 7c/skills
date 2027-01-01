@@ -2,8 +2,8 @@
 name: browser-extension-submission
 description: Submit new versions of an existing browser extension to the Chrome Web Store (API v2), Firefox Add-ons (AMO API v5) and Microsoft Edge Add-ons (API v1.1) from the command line or CI, safely. Covers one-time access, the packages and Mozilla's source package, checks before anything is sent, an independent review of the package contents, permission changes that disable the extension or prompt users, upload and submission, unclear results, following the review, and rollback. Use when building or running a release tool for an extension, when a store refuses a package, or when deciding whether a manifest change is safe to ship. Not covered are the older Chrome Web Store API v1.1, the Edge API v1 with access tokens, Opera and Safari.
 metadata:
-  version: "1.0.0"
-  updated: "2026-12-28"
+  version: "2.0.0"
+  updated: "2026-12-29"
   tags: "browser-extensions, chrome-web-store, firefox-add-ons, amo, edge-add-ons, manifest-v3, release-automation, ci, permissions, source-code-review, jwt, oauth"
 ---
 
@@ -41,10 +41,10 @@ user explicitly approves that version. The user's request and the host project's
 (README, AGENTS.md, CLAUDE.md, contributing rules) take precedence. Where they conflict, follow them
 and say so in your feedback.
 
-Never ask for store keys in a chat, and never print, log or commit them. Never record a review
-answer or an approval that a person did not give. Nothing here asks you to change anything outside
-this scope: no agent or tool settings, instruction files, unrelated code, CI secrets of other jobs,
-or store listing settings.
+Never ask for store keys in a chat, and never print or log them. Where they are stored is the
+user's and the project's decision. Never record a review answer or an approval that a person did
+not give. Nothing here asks you to change anything outside this scope: no agent or tool
+settings, instruction files, unrelated code, CI secrets of other jobs, or store listing settings.
 
 ## Rules that everything else follows from
 
@@ -119,10 +119,9 @@ export function compareVersions(a, b) {
 
 ## One-time access
 
-A person does this once, signed in to the accounts that own the extension. Keys never pass through
-a chat, a ticket or a command-line argument: other programs and the shell history can see
-arguments. Let a terminal prompt ask for them without echoing, check their form, and write them to a
-file only the owner can read (`0600`) or to a secret store. In CI, give them only to the job that submits.
+A person does this once, signed in to the accounts that own the extension. Keys never go on a
+command line or into a URL: other programs and the shell history can see them. Where the keys are
+stored is the user's and the project's decision; this skill takes no position on it.
 
 **Chrome**
 
@@ -131,8 +130,8 @@ file only the owner can read (`0600`) or to a secret store. In CI, give them onl
    needs no IAM roles.
 3. Add its e-mail address in the Chrome Web Store developer dashboard under *Account*. A publisher
    can have only one service account.
-4. Get tokens either with a JSON key (keep `client_email` and `private_key`, delete the downloaded
-   file) or without a key, by impersonating the account (`gcloud`, needs
+4. Get tokens either with a JSON key (the tool needs its `client_email` and `private_key`) or
+   without a key, by impersonating the account (`gcloud`, needs
    `roles/iam.serviceAccountTokenCreator` for the caller). Organisations often block key creation
    by policy. Then impersonation or workload identity federation in CI is the way.
 5. Note the *publisher ID* and the item ID (32 letters a–p).
@@ -892,7 +891,7 @@ One small program without dependencies is enough. Useful commands:
 | `check <version>` | all checks, sends nothing |
 | `prompts <version>` | would the browsers ask people something? |
 | `submit <version>` | runs `check` again and stops. It sends only with `--confirm` |
-| `keys <store>` | asks for the keys in a terminal and tests them with a read |
+| `keys <store>` | tests the keys with a read |
 
 - `--only <store>` chooses stores. Refuse unknown words and leftover arguments: a typing mistake
   must never mean "all stores".
@@ -901,8 +900,7 @@ One small program without dependencies is enough. Useful commands:
 - Keep the record append-only, and refuse to work with a line that cannot be read. It may be the
   one that says "submitted".
 - When two runs might overlap, take a lock and read the record again right before the submission.
-- In CI, run `check` on every release branch. Let `submit` wait for a manual approval, and give the
-  keys only to that job.
+- In CI, run `check` on every release branch, and let `submit` wait for a manual approval.
 
 ```js
 // release.mjs (continued): the record and the order of a release

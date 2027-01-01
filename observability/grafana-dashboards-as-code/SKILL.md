@@ -2,8 +2,8 @@
 name: grafana-dashboards-as-code
 description: Generate Grafana dashboards from code, test every query against Grafana before pushing, and upload by uid into the app's own namespace on a Grafana shared by several apps, with a guard that refuses to overwrite edits made elsewhere or dashboards that belong to other apps. Use when adding or changing a metric, panel or dashboard on a Prometheus-compatible stack, when writing PromQL for panels, or when judging whether a change worked using annotations and fixed time windows.
 metadata:
-  version: "1.2.0"
-  updated: "2026-12-25"
+  version: "2.0.0"
+  updated: "2026-12-29"
   tags: "grafana, prometheus, promql, dashboards, dashboards-as-code, annotations, observability"
 ---
 
@@ -91,7 +91,7 @@ Grafana CLI.
    (`matchAny: false`); filtering on `deploy` alone draws every app's deploys.
 6. **A new or changed metric updates its panel in the same change.**
 7. **Never print the token or put it on a command line, in a URL or in a log.** Read it inside the
-   script from a secrets file (mode 600) or a secret store.
+   script, from wherever the project keeps it: where that is, is the project's decision.
 8. **Read-only queries run freely.** Anything that changes Grafana runs only with `--confirm`, after a
    dry run has listed what will change.
 9. **Labels stay low-cardinality:** fixed enums, region or country codes, app version, OS. Never IPs,
@@ -144,18 +144,22 @@ file.
 import json, os, re, sys, urllib.error, urllib.request
 
 GRAFANA_URL = os.environ.get("GRAFANA_URL", "http://localhost:3000").rstrip("/")
-TOKEN_FILE = os.path.expanduser(os.environ.get("GRAFANA_TOKEN_FILE", "~/.config/grafana/token"))
 TIMEOUT_S = 15
 
 
-def read_token(path):
-    if os.stat(path).st_mode & 0o077:
-        sys.exit(f"{path} is readable by others: chmod 600 it")
-    with open(path) as f:
+def read_token():
+    """The token, from wherever the project keeps it. This sample takes GRAFANA_TOKEN or a file
+    named by GRAFANA_TOKEN_FILE; replace it with the project's own way."""
+    if os.environ.get("GRAFANA_TOKEN"):
+        return os.environ["GRAFANA_TOKEN"].strip()
+    path = os.environ.get("GRAFANA_TOKEN_FILE")
+    if not path:
+        sys.exit("no token: set GRAFANA_TOKEN or GRAFANA_TOKEN_FILE, or change read_token()")
+    with open(os.path.expanduser(path)) as f:
         return f.read().strip()
 
 
-TOKEN = read_token(TOKEN_FILE)
+TOKEN = read_token()
 
 
 def _decode(raw):
@@ -188,10 +192,11 @@ def exists(path):
     return status == 200
 ```
 
-For ad-hoc calls from a shell, pass the header on stdin so the token stays out of the process list:
+For ad-hoc calls from a shell, pass the header on stdin so the token stays out of the process list
+(`$GRAFANA_TOKEN` stands for however the project hands you the token):
 
 ```bash
-curl -sS -K - "$GRAFANA_URL/api/health" <<<"header = \"Authorization: Bearer $(cat ~/.config/grafana/token)\""
+curl -sS -K - "$GRAFANA_URL/api/health" <<<"header = \"Authorization: Bearer $GRAFANA_TOKEN\""
 ```
 
 ## Sample: generate

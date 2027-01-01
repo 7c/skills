@@ -2,8 +2,8 @@
 name: worldstream-cloud-api
 description: Run Worldstream cloud and bare-metal infrastructure through the Worldstream Cloud API (api.worldstream.com) with an owner who approves every change. Covers least-privilege API keys and the API IP allowlist, cost estimates before anything is created, and Flexible VPS (create, power, resize, snapshots, backups, restore). Also covers local networks, edge firewalls and port forwards, load balancers with HTTPS, object storage keys, reserved IPs and reverse DNS, dedicated-server power and reinstall, monitoring, support tickets and spend insight. Use when provisioning, changing, inspecting or retiring Worldstream resources, or when a call to the API fails.
 metadata:
-  version: "1.0.0"
-  updated: "2026-12-24"
+  version: "2.0.0"
+  updated: "2026-12-29"
   tags: "worldstream, cloud, iaas, vps, dedicated-servers, bare-metal, firewalls, load-balancers, object-storage, s3, dns, pricing, rest-api, openapi"
 ---
 
@@ -69,10 +69,11 @@ handed you for this task.
 - **One account per run.** Before the first write, call `GET /account/v1/me`. Check that
   `user.tenantId` and `user.email` are the account the user named. Refuse to write if they
   differ.
-- **One-time secrets go straight to storage.** API keys, VM passwords, object storage secret
+- **Save one-time secrets before you go on.** API keys, VM passwords, object storage secret
   keys and webhook secrets are each shown once:
-  - write them to a file only the user can read (`umask 077`), outside every repository;
-  - tell the user where the file is;
+  - save each one at once, where the user and the project keep secrets. Where that is, is their
+    decision: this skill takes no position on it. If nothing says where, ask before the call;
+  - tell the user where it went;
   - never echo them in chat, logs, commit messages or support tickets.
 - **Payment methods are the user's job.** `POST /account/v1/billing-agreements` returns a
   payment-provider `redirectUrl` for the user to finish in their browser. Never handle card or
@@ -198,8 +199,9 @@ ws PUT /account/v1/settings/api-ip-allowlist '{"allowlist": ["203.0.113.10", "19
 
 ## Setup: the request helper
 
-Keep the key in a file outside every repository, readable only by you (`chmod 600`). This
-helper sends the key through curl's stdin config, so the key never appears in the process list.
+Where the key is stored is the user's and the project's decision. The helper gets it from
+`ws_key`, which you point at that place, and sends it through curl's stdin config, so the key
+never appears in the process list.
 Request bodies go through a private temp file, because they may hold passwords. It needs
 `curl` 7.76 or later, for `--fail-with-body`. It exits non-zero on HTTP errors and still prints
 the error body. It runs in bash and zsh. Don't rename `route` to `path`: zsh ties `path` to
@@ -207,13 +209,16 @@ the error body. It runs in bash and zsh. Don't rename `route` to `path`: zsh tie
 
 ```bash
 WS_API=https://api.worldstream.com
-WS_KEY_FILE=~/.config/worldstream/api-key   # chmod 600, outside every repository
+
+# ws_key prints the API key, from wherever the project keeps it. For example:
+#   ws_key() { cat "$WS_KEY_FILE"; }      or      ws_key() { printf '%s' "$WS_API_KEY"; }
+ws_key() { echo "ws: define ws_key to print the API key" >&2; return 2; }
 
 ws() {  # usage: ws METHOD PATH [JSON body]    e.g. ws GET /account/v1/me
   local method=$1 route=$2 body=${3:-} key tmp="" rc
-  key=$(cat "$WS_KEY_FILE") || return 2
+  key=$(ws_key) || return 2
   case $key in
-    "" | *[[:space:]\"\\]*) echo "ws: key file is empty or holds spaces, quotes or backslashes" >&2; return 2 ;;
+    "" | *[[:space:]\"\\]*) echo "ws: ws_key printed nothing, or spaces, quotes or backslashes" >&2; return 2 ;;
   esac
   local args=(-sS -g --fail-with-body -K - -X "$method" -H "Accept: application/json")
   if [ -n "$body" ]; then
@@ -544,11 +549,12 @@ and replace every `<...>` placeholder.
    ws POST /account/v1/pricing/estimate '{"resourceType": "VM", "config": {"vcpus": 2, "ramMb": 4096, "diskGb": 50, "tier": "BASIC", "imageId": "<image id>", "nicCount": 1}}'
    ```
 
-3. **Create.** Save the answer to a private file, because it holds the one-time `credentials`.
-   Check the exit status: on failure the file holds the error body instead.
+3. **Create.** Save the answer before anything else, because it holds the one-time
+   `credentials`. Here it goes to `$VM_ANSWER`, a place the user chose for secrets. Check the exit
+   status: on failure that file holds the error body instead.
 
    ```bash
-   ( umask 077; ws POST /flexible-vps/v1/vms '{
+   ws POST /flexible-vps/v1/vms '{
      "displayName": "web-1",
      "tier": "BASIC",
      "vcpus": 2,
@@ -559,7 +565,7 @@ and replace every `<...>` placeholder.
      "nics": [{"networkId": "<network id>"}],
      "userName": "deploy",
      "userSshKeys": "<one ssh public key per line>"
-   }' > ~/.config/worldstream/vm-web-1.json ) || echo "create failed: see the file" >&2
+   }' > "$VM_ANSWER" || echo "create failed: see $VM_ANSWER" >&2
    ```
 
    - `userName` is required for Linux templates. Leave it out for Windows and ISO installs.
@@ -570,7 +576,7 @@ and replace every `<...>` placeholder.
      platform's networking setup. Shebang scripts are rejected, and so is `userData` on ISO and
      Windows images.
 4. **Wait.** Poll `GET /flexible-vps/v1/vms/{id}`, with the answer's `vmId`, until `status` is
-   `RUNNING`. Then report `ipAddresses` and the path of the credentials file.
+   `RUNNING`. Then report `ipAddresses` and where the credentials were saved.
 
 ### Change a VM safely
 
@@ -670,7 +676,7 @@ and replace every `<...>` placeholder.
      - `full`.
    - The call returns `CREATING`. Poll `GET .../keys/{keyId}`. **The poll response that first
      shows `READY` holds `secretKey`.** It is shown once, only to the key's creator, and only
-     within 15 minutes, so write it straight to the secret store.
+     within 15 minutes, so save it straight away where the user keeps secrets.
    - Each project has a cap on extra keys (`maxObjectStorageKeysPerProject`, default 20).
 
 ### Dedicated servers
