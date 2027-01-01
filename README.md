@@ -9,7 +9,8 @@ Conventions every skill follows:
 - Neutral about where secrets are stored: that is the user's and the project's decision.
 - Validated before it is added, and extended where it was thin.
 - Code samples are examples: agents write in the project's own language.
-- Ends with a **Feedback** section asking agents to report issues and gaps, so the skill improves.
+- Ends with a **Feedback** section asking agents to report issues and gaps, so the skill improves;
+  in projects opted in to AIPM, agents hand it in as AIPM feedback about the skill.
 - Carries `metadata.version` (MAJOR.MINOR.PATCH), `metadata.updated` (date of the last change) and
   `metadata.tags` in its frontmatter; the version is bumped on every change.
 - When it covers several versions of its subject, names them in its description and has a

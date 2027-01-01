@@ -2,8 +2,8 @@
 name: graylog-go-gelf
 description: Send a Go service's logs to Graylog as GELF over UDP or TCP with go-gelf, as JSON lines or as searchable additional fields through a log/slog handler, without letting a Graylog outage block or crash the service; plus the Graylog side (inputs, facility, pipelines, searches). Use when adding or changing centralized logging from Go to Graylog, choosing UDP vs TCP or a message layout, or debugging missing, truncated or unsearchable messages.
 metadata:
-  version: "1.0.0"
-  updated: "2026-12-24"
+  version: "1.1.0"
+  updated: "2027-01-01"
   tags: "graylog, gelf, go, golang, logging, slog, structured-logging, opensearch, observability"
 ---
 
@@ -495,3 +495,10 @@ If you are an agent using this skill: when you finish, tell the user about anyth
 wrong, outdated, unclear or missing for the task you did. Include library or Graylog behaviour that
 differed, steps that failed, gotchas you hit that are not listed, and samples you had to change.
 Name the section and suggest the fix, so the skill can be improved.
+
+If the project you work in is opted in to AIPM, hand each point in as AIPM feedback when you meet
+it, rather than saving it for the end: `feedback_add` (or `aipm feedback add` without the tools),
+about `skill`, name `graylog-go-gelf`, version this skill's `metadata.version`, and the section as
+the component. Describe it without the project's names, addresses or data, so it makes sense without
+that project. When you finish, name the codes you got (F1, F2, …) to the user. Do not opt a project
+in to AIPM for this; without AIPM, tell the user as above.

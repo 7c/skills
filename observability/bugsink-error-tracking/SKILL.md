@@ -2,8 +2,8 @@
 name: bugsink-error-tracking
 description: Manage a self-hosted Bugsink (Sentry-protocol error tracker) through its canonical REST API - teams, projects, DSNs, retention and alert settings, issue triage (resolve, mute, delete, comment), events and releases - plus sending test events and wiring Sentry SDKs to it. Use when an app needs an error-tracking project, when reading or triaging its issues and events, when a DSN or ingest call fails, or when retiring a project.
 metadata:
-  version: "2.0.0"
-  updated: "2026-12-29"
+  version: "2.1.0"
+  updated: "2027-01-01"
   tags: "bugsink, sentry, error-tracking, crash-reporting, dsn, issues, releases, rest-api, observability"
 ---
 
@@ -334,3 +334,10 @@ wrong, outdated, unclear or missing for the task you did. Include API responses 
 (with the Bugsink version from the schema), steps that failed, gotchas you hit that are not
 listed, and samples you had to change. Name the section and suggest the fix, so the skill can be
 improved.
+
+If the project you work in is opted in to AIPM, hand each point in as AIPM feedback when you meet
+it, rather than saving it for the end: `feedback_add` (or `aipm feedback add` without the tools),
+about `skill`, name `bugsink-error-tracking`, version this skill's `metadata.version`, and the
+section as the component. Describe it without the project's names, addresses or data, so it makes
+sense without that project. When you finish, name the codes you got (F1, F2, …) to the user. Do not
+opt a project in to AIPM for this; without AIPM, tell the user as above.

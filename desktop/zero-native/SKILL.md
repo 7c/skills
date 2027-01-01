@@ -2,8 +2,8 @@
 name: zero-native
 description: Build, run, debug and package desktop apps made with zero-native 0.2.0 or 0.3.0, the Zig desktop shell that hosts a web frontend in the system WebView (WKWebView, WebKitGTK, WebView2) or bundled Chromium (CEF). Use when working on an app with an app.zon manifest and the `zero-native` CLI, e.g. build or package failures, the `window.zero` JavaScript bridge and its permission errors, keyboard shortcuts and zoom, logs and app data, signing. Not for its successor Native SDK (0.4 and later); 0.1.x was not checked.
 metadata:
-  version: "2.0.0"
-  updated: "2026-12-25"
+  version: "2.1.0"
+  updated: "2027-01-01"
   tags: "zero-native, zig, desktop, webview, wkwebview, webkitgtk, webview2, cef, javascript-bridge, packaging, macos"
 ---
 
@@ -507,3 +507,10 @@ wrong, outdated, unclear or missing for the task you did. Include the zero-nativ
 worked with, behaviour that differed (especially on Linux and Windows), steps that failed, gotchas
 you hit that are not listed, and samples you had to change. Name the section and suggest the fix,
 so the skill can be improved.
+
+If the project you work in is opted in to AIPM, hand each point in as AIPM feedback when you meet
+it, rather than saving it for the end: `feedback_add` (or `aipm feedback add` without the tools),
+about `skill`, name `zero-native`, version this skill's `metadata.version`, and the section as the
+component. Describe it without the project's names, addresses or data, so it makes sense without
+that project. When you finish, name the codes you got (F1, F2, …) to the user. Do not opt a project
+in to AIPM for this; without AIPM, tell the user as above.

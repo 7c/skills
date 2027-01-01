@@ -2,8 +2,8 @@
 name: grafana-dashboards-as-code
 description: Generate Grafana dashboards from code, test every query against Grafana before pushing, and upload by uid into the app's own namespace on a Grafana shared by several apps, with a guard that refuses to overwrite edits made elsewhere or dashboards that belong to other apps. Use when adding or changing a metric, panel or dashboard on a Prometheus-compatible stack, when writing PromQL for panels, or when judging whether a change worked using annotations and fixed time windows.
 metadata:
-  version: "2.0.0"
-  updated: "2026-12-29"
+  version: "2.1.0"
+  updated: "2027-01-01"
   tags: "grafana, prometheus, promql, dashboards, dashboards-as-code, annotations, observability"
 ---
 
@@ -579,3 +579,10 @@ If you are an agent using this skill: when you finish, tell the user about anyth
 wrong, outdated, unclear or missing for the task you did. Include API responses that differed,
 steps that failed, gotchas you hit that are not listed, and samples you had to change. Name the
 section and suggest the fix, so the skill can be improved.
+
+If the project you work in is opted in to AIPM, hand each point in as AIPM feedback when you meet
+it, rather than saving it for the end: `feedback_add` (or `aipm feedback add` without the tools),
+about `skill`, name `grafana-dashboards-as-code`, version this skill's `metadata.version`, and the
+section as the component. Describe it without the project's names, addresses or data, so it makes
+sense without that project. When you finish, name the codes you got (F1, F2, …) to the user. Do not
+opt a project in to AIPM for this; without AIPM, tell the user as above.

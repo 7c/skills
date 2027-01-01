@@ -2,8 +2,8 @@
 name: ideogram-api
 description: Generate, edit, upscale and otherwise process images, video, SVG and 3D through the Ideogram API v2 without surprise charges. Covers the endpoint layout (model in the path), Api-Key auth, which endpoints are synchronous, asynchronous or either, polling and signed webhooks, price quotes with dry_run, safety results, mask colours per endpoint, Precise Edit size limits, rate limits, retries without paying twice, and moving from v1.
 metadata:
-  version: "2.0.0"
-  updated: "2026-12-29"
+  version: "2.1.0"
+  updated: "2027-01-01"
   tags: "ideogram, image-generation, image-editing, inpainting, upscaling, video-generation, generative-ai, rest-api, openapi, async-jobs, webhooks, ed25519"
 ---
 
@@ -443,3 +443,10 @@ wrong, outdated, unclear or missing for the task you did. Include responses or f
 from what is written here (with the endpoint and date), new or retired models, limits or prices
 that changed, steps that failed, gotchas you hit that are not listed, and samples you had to
 change. Name the section and suggest the fix, so the skill can be improved.
+
+If the project you work in is opted in to AIPM, hand each point in as AIPM feedback when you meet
+it, rather than saving it for the end: `feedback_add` (or `aipm feedback add` without the tools),
+about `skill`, name `ideogram-api`, version this skill's `metadata.version`, and the section as the
+component. Describe it without the project's names, addresses or data, so it makes sense without
+that project. When you finish, name the codes you got (F1, F2, …) to the user. Do not opt a project
+in to AIPM for this; without AIPM, tell the user as above.

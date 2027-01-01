@@ -9,7 +9,7 @@ description: >-
   comparison. Use when adding Core Web Vitals telemetry or a UX performance dashboard, or when
   reviewing one.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   updated: "2027-01-01"
   tags: "rum, web-vitals, core-web-vitals, lcp, cls, inp, ttfb, lighthouse, performance, telemetry, sampling, privacy, percentiles, dashboards, observability"
 ---
@@ -634,3 +634,10 @@ wrong, outdated, unclear or missing for the task you did. Include browsers or ve
 differently (with the version), metrics that disagreed with other tools, validation or scoring
 rules you had to change, and samples that failed. Name the section and suggest the fix, so the
 skill can be improved.
+
+If the project you work in is opted in to AIPM, hand each point in as AIPM feedback when you meet
+it, rather than saving it for the end: `feedback_add` (or `aipm feedback add` without the tools),
+about `skill`, name `browser-ux-rum`, version this skill's `metadata.version`, and the section as
+the component. Describe it without the project's names, addresses or data, so it makes sense without
+that project. When you finish, name the codes you got (F1, F2, …) to the user. Do not opt a project
+in to AIPM for this; without AIPM, tell the user as above.

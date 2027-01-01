@@ -2,8 +2,8 @@
 name: app-store-connect-api
 description: Ship iOS and macOS apps through the App Store Connect API after the binary is built - sign API tokens (ES256 JWT), upload with xcodebuild and an API key, wait for processing, create the store version, attach the build, answer export compliance, set What's New, submit for review, release, and manage TestFlight testers - with the owner approving every decision. Use when preparing, submitting or releasing an App Store version, checking review or build status, or managing TestFlight testers and devices.
 metadata:
-  version: "2.0.0"
-  updated: "2026-12-29"
+  version: "2.1.0"
+  updated: "2027-01-01"
   tags: "app-store-connect, apple, ios, macos, testflight, app-review, release, jwt, xcodebuild"
 ---
 
@@ -337,3 +337,10 @@ wrong, outdated, unclear or missing for the task you did. Include API responses 
 (with the date and the spec version you compared against), steps that failed, gotchas you hit that
 are not listed, and samples you had to change. Name the section and suggest the fix, so the skill
 can be improved.
+
+If the project you work in is opted in to AIPM, hand each point in as AIPM feedback when you meet
+it, rather than saving it for the end: `feedback_add` (or `aipm feedback add` without the tools),
+about `skill`, name `app-store-connect-api`, version this skill's `metadata.version`, and the
+section as the component. Describe it without the project's names, addresses or data, so it makes
+sense without that project. When you finish, name the codes you got (F1, F2, …) to the user. Do not
+opt a project in to AIPM for this; without AIPM, tell the user as above.

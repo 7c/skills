@@ -2,8 +2,8 @@
 name: status-cli
 description: Use the `status` monitoring CLI (a local daemon that batches health reports and ships them to a collector) to inspect the daemon, write or review scheduled health checks, submit ok/warn/fail reports, query recorded results and diagnose missing or misleading alerts. Covers the status report, info, pull, config, test, serve and systemctl commands. Checked against 0.3.1.
 metadata:
-  version: "1.0.1"
-  updated: "2026-12-29"
+  version: "1.1.0"
+  updated: "2027-01-01"
   tags: "status-cli, monitoring, health-checks, alerting, daemon, unix-socket, cron, run-parts, systemd, bash, observability"
 ---
 
@@ -372,3 +372,10 @@ wrong, outdated, unclear or missing for the task you did. Include behaviour that
 the output of `status version`), limits or exit codes that changed, steps that failed, gotchas you
 hit that are not listed, and samples you had to change. Name the section and suggest the fix, so
 the skill can be improved.
+
+If the project you work in is opted in to AIPM, hand each point in as AIPM feedback when you meet
+it, rather than saving it for the end: `feedback_add` (or `aipm feedback add` without the tools),
+about `skill`, name `status-cli`, version this skill's `metadata.version`, and the section as the
+component. Describe it without the project's names, addresses or data, so it makes sense without
+that project. When you finish, name the codes you got (F1, F2, …) to the user. Do not opt a project
+in to AIPM for this; without AIPM, tell the user as above.

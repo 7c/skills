@@ -2,8 +2,8 @@
 name: worldstream-cloud-api
 description: Run Worldstream cloud and bare-metal infrastructure through the Worldstream Cloud API (api.worldstream.com) with an owner who approves every change. Covers least-privilege API keys and the API IP allowlist, cost estimates before anything is created, and Flexible VPS (create, power, resize, snapshots, backups, restore). Also covers local networks, edge firewalls and port forwards, load balancers with HTTPS, object storage keys, reserved IPs and reverse DNS, dedicated-server power and reinstall, monitoring, support tickets and spend insight. Use when provisioning, changing, inspecting or retiring Worldstream resources, or when a call to the API fails.
 metadata:
-  version: "2.0.0"
-  updated: "2026-12-29"
+  version: "2.1.0"
+  updated: "2027-01-01"
   tags: "worldstream, cloud, iaas, vps, dedicated-servers, bare-metal, firewalls, load-balancers, object-storage, s3, dns, pricing, rest-api, openapi"
 ---
 
@@ -800,3 +800,10 @@ was wrong, outdated, unclear or missing for the task you did. Include:
 - samples you had to change.
 
 Name the section and suggest the fix, so the skill can be improved.
+
+If the project you work in is opted in to AIPM, hand each point in as AIPM feedback when you meet
+it, rather than saving it for the end: `feedback_add` (or `aipm feedback add` without the tools),
+about `skill`, name `worldstream-cloud-api`, version this skill's `metadata.version`, and the
+section as the component. Describe it without the project's names, addresses or data, so it makes
+sense without that project. When you finish, name the codes you got (F1, F2, …) to the user. Do not
+opt a project in to AIPM for this; without AIPM, tell the user as above.

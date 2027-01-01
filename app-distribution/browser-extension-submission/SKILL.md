@@ -2,8 +2,8 @@
 name: browser-extension-submission
 description: Submit new versions of an existing browser extension to the Chrome Web Store (API v2), Firefox Add-ons (AMO API v5) and Microsoft Edge Add-ons (API v1.1) from the command line or CI, safely. Covers one-time access, the packages and Mozilla's source package, checks before anything is sent, an independent review of the package contents, permission changes that disable the extension or prompt users, upload and submission, unclear results, following the review, and rollback. Use when building or running a release tool for an extension, when a store refuses a package, or when deciding whether a manifest change is safe to ship. Not covered are the older Chrome Web Store API v1.1, the Edge API v1 with access tokens, Opera and Safari.
 metadata:
-  version: "2.0.0"
-  updated: "2026-12-29"
+  version: "2.1.0"
+  updated: "2027-01-01"
   tags: "browser-extensions, chrome-web-store, firefox-add-ons, amo, edge-add-ons, manifest-v3, release-automation, ci, permissions, source-code-review, jwt, oauth"
 ---
 
@@ -1062,3 +1062,10 @@ If you are an agent using this skill: when you finish, tell the user about anyth
 wrong, outdated, unclear or missing for the task you did. Include store answers that differed from
 what is described here (with the date), refusals the checks did not catch, steps that failed, and
 samples you had to change. Name the section and suggest the fix, so the skill can be improved.
+
+If the project you work in is opted in to AIPM, hand each point in as AIPM feedback when you meet
+it, rather than saving it for the end: `feedback_add` (or `aipm feedback add` without the tools),
+about `skill`, name `browser-extension-submission`, version this skill's `metadata.version`, and the
+section as the component. Describe it without the project's names, addresses or data, so it makes
+sense without that project. When you finish, name the codes you got (F1, F2, …) to the user. Do not
+opt a project in to AIPM for this; without AIPM, tell the user as above.
